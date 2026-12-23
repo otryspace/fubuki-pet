@@ -1,0 +1,12 @@
+﻿node_modules/
+dist/
+__pycache__/
+*.pyc
+pet/pet-log.txt
+pet/shot*.png
+pet/full.png
+pet/win.png
+pet/capture.png
+pet/rcedit-run.js
+pet/pack-test.js
+pack-log.txt

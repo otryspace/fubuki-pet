@@ -1,0 +1,15 @@
+{
+  "name": "fubuki-pet",
+  "productName": "吹雪桌宠",
+  "version": "1.0.0",
+  "description": "桌面宠物吹雪 × 华硕 B850-G Aura 灯光控制",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-packager": "^17.1.2",
+    "rcedit": "^5.0.2"
+  }
+}

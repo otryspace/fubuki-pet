@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>吹雪</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="stage">
+  <!-- 气泡 -->
+  <div id="bubble" class="hidden"><span id="bubble-text"></span></div>
+
+  <!-- 吹雪狐 -->
+  <div id="petwrap">
+    <svg id="foxsvg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="glowf" x="-80%" y="-80%" width="260%" height="260%">
+          <feGaussianBlur stdDeviation="13"/>
+        </filter>
+        <radialGradient id="bodyg" cx="50%" cy="32%" r="80%">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="75%" stop-color="#f5f7fc"/>
+          <stop offset="100%" stop-color="#dde3f0"/>
+        </radialGradient>
+      </defs>
+
+      <!-- 光环 (跟随灯色) -->
+      <ellipse id="glowc" cx="110" cy="130" rx="80" ry="64"
+               fill="#7fd0ff" opacity="0.30" filter="url(#glowf)"/>
+
+      <g id="fox">
+        <!-- 尾巴 -->
+        <g id="tail">
+          <path d="M152 152 C 198 152 210 104 188 80 C 200 116 178 140 148 140 Z"
+                fill="url(#bodyg)" stroke="#c9d2e4" stroke-width="1.5"/>
+          <path d="M188 80 C 197 95 197 110 190 121 C 201 117 208 102 188 80 Z" fill="#ffc9dd"/>
+        </g>
+        <!-- 耳朵 -->
+        <path d="M62 80 L73 24 L101 60 Z" fill="url(#bodyg)" stroke="#c9d2e4" stroke-width="1.5"/>
+        <path d="M70 70 L77 37 L93 58 Z" fill="#ffc9dd"/>
+        <path d="M158 80 L147 24 L119 60 Z" fill="url(#bodyg)" stroke="#c9d2e4" stroke-width="1.5"/>
+        <path d="M150 70 L143 37 L127 58 Z" fill="#ffc9dd"/>
+        <!-- 身体 -->
+        <ellipse cx="110" cy="158" rx="52" ry="42" fill="url(#bodyg)" stroke="#c9d2e4" stroke-width="1.5"/>
+        <!-- 头 -->
+        <ellipse cx="110" cy="98" rx="55" ry="47" fill="url(#bodyg)" stroke="#c9d2e4" stroke-width="1.5"/>
+        <!-- 雪花印记 -->
+        <g id="mark" stroke="#8fc7ee" stroke-width="2.4" stroke-linecap="round">
+          <line x1="110" y1="57" x2="110" y2="72"/>
+          <line x1="103.5" y1="60.8" x2="116.5" y2="68.2"/>
+          <line x1="116.5" y1="60.8" x2="103.5" y2="68.2"/>
+        </g>
+        <!-- 眼睛 (睁) -->
+        <g id="eyes">
+          <ellipse class="eye" cx="88" cy="100" rx="6.5" ry="9.5" fill="#454b66"/>
+          <ellipse class="eye" cx="132" cy="100" rx="6.5" ry="9.5" fill="#454b66"/>
+          <circle cx="90.5" cy="96.5" r="2.2" fill="#fff"/>
+          <circle cx="134.5" cy="96.5" r="2.2" fill="#fff"/>
+        </g>
+        <!-- 眼睛 (开心 ^^) -->
+        <g id="eyes-happy" opacity="0">
+          <path d="M81 102 Q88 93 95 102" stroke="#454b66" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <path d="M125 102 Q132 93 139 102" stroke="#454b66" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        </g>
+        <!-- 腮红 -->
+        <ellipse cx="75" cy="114" rx="8" ry="4.5" fill="#ffc9dd" opacity="0.85"/>
+        <ellipse cx="145" cy="114" rx="8" ry="4.5" fill="#ffc9dd" opacity="0.85"/>
+        <!-- 鼻子和嘴 -->
+        <path d="M106 110 L114 110 L110 116 Z" fill="#f0a8c0"/>
+        <path d="M110 116 Q110 121 104 121 M110 116 Q110 121 116 121"
+              stroke="#c9d2e4" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- 爪子 -->
+        <ellipse cx="92" cy="193" rx="13" ry="8" fill="#fff" stroke="#c9d2e4" stroke-width="1.5"/>
+        <ellipse cx="128" cy="193" rx="13" ry="8" fill="#fff" stroke="#c9d2e4" stroke-width="1.5"/>
+      </g>
+
+      <!-- 睡觉 zzz -->
+      <g id="zzz" opacity="0">
+        <text x="158" y="62" font-size="22" fill="#9db4d8" font-family="Segoe UI,sans-serif" font-weight="700">z</text>
+        <text x="172" y="46" font-size="16" fill="#9db4d8" font-family="Segoe UI,sans-serif" font-weight="700">z</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- 灯效面板 -->
+  <div id="panel" class="hidden">
+    <div id="panel-head">
+      <span class="ph-title">❄ 吹雪灯控</span>
+      <span id="panel-close" title="收起">✕</span>
+    </div>
+
+    <div class="sec-label">灯效</div>
+    <div id="fx-grid">
+      <button class="chip" data-fx="static">纯色</button>
+      <button class="chip" data-fx="breathing">呼吸</button>
+      <button class="chip" data-fx="rainbow">彩虹</button>
+      <button class="chip" data-fx="spectrum">光谱</button>
+      <button class="chip" data-fx="marquee">跑马灯</button>
+      <button class="chip" data-fx="off">熄灭</button>
+    </div>
+
+    <div class="sec-label">颜色</div>
+    <div id="swatches">
+      <span class="sw" data-c="#ffffff" style="background:#ffffff"></span>
+      <span class="sw" data-c="#ff96c8" style="background:#ff96c8"></span>
+      <span class="sw" data-c="#78c8ff" style="background:#78c8ff"></span>
+      <span class="sw" data-c="#8f7bff" style="background:#8f7bff"></span>
+      <span class="sw" data-c="#63e6be" style="background:#63e6be"></span>
+      <span class="sw" data-c="#ffd43b" style="background:#ffd43b"></span>
+      <span class="sw" data-c="#ff6b6b" style="background:#ff6b6b"></span>
+      <label class="sw custom" title="自定义">
+        <input type="color" id="custom-color" value="#7fd0ff">＋
+      </label>
+    </div>
+
+    <div class="sec-label">速度 <span id="speed-val">1.0×</span></div>
+    <input type="range" id="speed" min="0.2" max="3" step="0.1" value="1">
+
+    <div class="sec-label">亮度 <span id="bright-val">100%</span></div>
+    <input type="range" id="bright" min="0.1" max="1" step="0.05" value="1">
+
+    <div class="row">
+      <label class="tgl-row">
+        <input type="checkbox" id="music-tgl"> 🎵 音乐律动
+      </label>
+      <label class="tgl-row">
+        <input type="checkbox" id="auto-tgl"> 🚀 开机自启
+      </label>
+    </div>
+
+    <div class="sec-label">灯珠数量 (每接针)</div>
+    <div class="row zones">
+      <label>针1 <input type="number" class="zone-n" data-z="led2" value="30" min="1" max="120"></label>
+      <label>针2 <input type="number" class="zone-n" data-z="led3" value="30" min="1" max="120"></label>
+      <label>针3 <input type="number" class="zone-n" data-z="led4" value="30" min="1" max="120"></label>
+    </div>
+
+    <div id="panel-foot">
+      <span id="status-line">连接中…</span>
+      <span id="foot-btns">
+        <button id="btn-hide" title="隐藏宠物">藏起来</button>
+        <button id="btn-quit" title="退出">退出</button>
+      </span>
+    </div>
+  </div>
+</div>
+
+<script src="renderer.js"></script>
+</body>
+</html>
